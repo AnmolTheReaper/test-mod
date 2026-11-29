@@ -4,7 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -54,7 +54,7 @@ public final class BannerRenderer {
 	private static double easeOutCubic(double x) { return 1 - Math.pow(1 - x, 3); }
 	private static double easeInCubic(double x) { return x * x * x; }
 
-	public static void render(GuiGraphics g, DeltaTracker delta) {
+	public static void render(GuiGraphicsExtractor g, DeltaTracker delta) {
 		double p = progress();
 		if (p <= 0.001) return;
 
@@ -113,7 +113,7 @@ public final class BannerRenderer {
 		// 6) Text
 		int textY = y + (HEIGHT - font.lineHeight) / 2;
 		int textAlpha = Math.max(5, (int) (255 * alpha));
-		g.drawString(font, text, x + PAD_X, textY, argb(textAlpha, 255, 255, 255), true);
+		g.text(font, text, x + PAD_X, textY, argb(textAlpha, 255, 255, 255), true);
 	}
 
 	// ---------------------------------------------------------------- helpers
@@ -149,14 +149,14 @@ public final class BannerRenderer {
 		return (int) Math.round(radius - dx);
 	}
 
-	private static void fillRounded(GuiGraphics g, int x, int y, int w, int h, int r, int color) {
+	private static void fillRounded(GuiGraphicsExtractor g, int x, int y, int w, int h, int r, int color) {
 		for (int row = 0; row < h; row++) {
 			int inset = insetForRow(row, h, r);
 			g.fill(x + inset, y + row, x + w - inset, y + row + 1, color);
 		}
 	}
 
-	private static void outlineRounded(GuiGraphics g, int x, int y, int w, int h, int r, int color) {
+	private static void outlineRounded(GuiGraphicsExtractor g, int x, int y, int w, int h, int r, int color) {
 		for (int row = 0; row < h; row++) {
 			int inset = insetForRow(row, h, r);
 			int nextInset = (row + 1 < h) ? insetForRow(row + 1, h, r) : inset;
