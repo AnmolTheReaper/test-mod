@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "anmol-banner",
+	"version": "${version}",
+	"name": "Anmol Banner",
+	"description": "A translucent, frosted-glass strip that slides down from the top of the screen showing Anmol's name and Instagram: @yoianmol",
+	"authors": [
+		"Anmol"
+	],
+	"contact": {
+		"homepage": "https://instagram.com/yoianmol",
+		"instagram": "https://instagram.com/yoianmol"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/anmol-banner/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.deep3.client.AnmolBannerClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
